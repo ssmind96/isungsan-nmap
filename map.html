@@ -10,6 +10,15 @@
       margin: 0;
       padding: 0;
     }
+    
+    /* 줌 컨트롤 위치 조정 - iOS/Android 모두 적용 */
+    .naver-map-control-zoom,
+    [class*="zoom"],
+    [class*="ZoomControl"],
+    div[style*="position: absolute"][style*="right"] {
+      margin-top: 40px !important;
+      top: 40px !important;
+    }
   </style>
   <!-- 네이버 지도 JavaScript API -->
   <script src="https://openapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=44uccw1j30"></script>
@@ -57,6 +66,17 @@
       } else {
         infoWindow.open(map, marker);
       }
+    });
+    
+    // 지도 로드 후 줌 컨트롤 위치 강제 조정 (추가 보장)
+    naver.maps.Event.addListener(map, 'idle', function() {
+      setTimeout(function() {
+        const zoomControls = document.querySelectorAll('[class*="zoom"], [class*="ZoomControl"], .naver-map-control-zoom');
+        zoomControls.forEach(function(control) {
+          control.style.marginTop = '40px';
+          control.style.top = '40px';
+        });
+      }, 100);
     });
   </script>
 </body>
